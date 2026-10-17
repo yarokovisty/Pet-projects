@@ -5,6 +5,7 @@ import com.android.build.gradle.LibraryPlugin
 
 apply<LibraryPlugin>()
 apply<DetektPlugin>()
+apply<ModuleDependenciesPlugin>()
 
 configure<LibraryExtension> {
     namespace = "org.yarokovisty.shift_pizza." + project.name

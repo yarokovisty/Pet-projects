@@ -46,4 +46,5 @@ kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", versi
 
 convention-android = { id = "convention.android" }
 convention-detekt = { id = "convention.detekt" }
+convention-module-dependencies = { id = "convention.module-dependencies" }
 
