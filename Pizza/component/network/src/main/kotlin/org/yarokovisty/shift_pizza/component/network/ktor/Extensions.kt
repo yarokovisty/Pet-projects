@@ -7,8 +7,8 @@ import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
 import io.ktor.http.contentType
 
-suspend inline fun <reified T, reified R> HttpClient.post(url: String, request: R): T =
+suspend inline fun <reified T, reified R> HttpClient.post(url: String, body: R): T =
     post(url) {
         contentType(ContentType.Application.Json)
-        setBody(request)
+        setBody(body)
     }.body()

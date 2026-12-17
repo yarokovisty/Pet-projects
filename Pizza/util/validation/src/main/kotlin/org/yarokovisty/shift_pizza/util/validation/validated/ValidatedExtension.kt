@@ -14,19 +14,25 @@ inline fun Validated<Unit, Unit>.onInvalid(body: () -> Unit): Validated<Unit, Un
         }
     }
 
-inline fun<R, V> Validated<R, V>.onValid(body: (V) -> Unit): Validated<R, V> =
+inline fun <R, V> Validated<R, V>.onValid(body: (V) -> Unit): Validated<R, V> =
     apply {
         if (this is Valid) {
             body(value)
         }
     }
 
-inline fun<R, V> Validated<R, V>.onInvalid(body: (R) -> Unit): Validated<R, V> =
+inline fun <R, V> Validated<R, V>.onInvalid(body: (R) -> Unit): Validated<R, V> =
     apply {
         if (this is Invalid) {
             body(reason)
         }
     }
+
+fun <R, V> Validated<R, V>.isValid(): Boolean =
+    this is Valid
+
+fun <R, V> Validated<R, V>.isInvalid(): Boolean =
+    this is Invalid
 
 inline fun <R, V, T> Validated<R, V>.fold(
     onInvalid: (R) -> T,
